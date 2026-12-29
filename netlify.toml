@@ -1,0 +1,9 @@
+[build]
+  publish = "public"
+  functions = "netlify/functions"
+
+[[redirects]]
+  from = "/api/workspace"
+  to = "/.netlify/functions/workspace"
+  status = 200
+  force = true

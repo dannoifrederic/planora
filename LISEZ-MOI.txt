@@ -1,0 +1,82 @@
+PLANORA GOOGLE — GUIDE DE DÉMARRAGE
+
+Ce dossier contient une version de démonstration de Planora.
+Netlify affiche l’application. Google Sheets conserve le portefeuille.
+Apps Script lit et écrit ce portefeuille dans le tableau.
+Les exemples immeuble de 3 appartements et maison de 280 m² sont intégrés.
+Internet est nécessaire pour synchroniser. Aucun Python n’est nécessaire.
+
+IMPORTANT
+Cette version de démonstration ne comporte pas de comptes individuels.
+Toute personne disposant de l’adresse de l’application peut consulter et
+modifier le portefeuille. Utilisez des exemples fictifs pendant les essais.
+Avant d’y mettre des données réelles de clients ou de chantier, faites prévoir
+un accès individuel adapté à votre équipe.
+
+1. GOOGLE SHEETS
+   Créez un nouveau tableau sur https://sheets.google.com .
+   Nommez-le Planora.
+   Dans le tableau, ouvrez Extensions > Apps Script.
+   Ouvrez apps-script/Code.gs de ce dossier avec un éditeur de texte.
+   Copiez son contenu dans l’éditeur Google à la place du contenu initial.
+   Enregistrez puis choisissez la fonction initialiserPlanora et Exécuter.
+   Google vous demandera d’autoriser le script à utiliser votre tableau.
+   Le journal d’exécution affiche la clé de liaison Planora. Conservez-la
+   pour l’étape 4. Le nouvel onglet Planora_Donnees est créé automatiquement.
+
+2. APPS SCRIPT
+   Dans Apps Script, choisissez Déployer > Nouveau déploiement.
+   Choisissez Application Web. Exécuter en tant que vous.
+   Pour ce prototype, le relais Netlify doit pouvoir joindre l’application
+   sans connexion Google interactive. Si votre organisation ne l’autorise
+   pas, demandez à votre administrateur une solution adaptée.
+   Déployez et copiez l’adresse de l’application Web se terminant par /exec.
+   Après une modification du script, créez une nouvelle version du déploiement.
+
+3. GITHUB ET NETLIFY
+   Créez un dépôt sur https://github.com (un dossier en ligne pour les fichiers).
+   Ajoutez le CONTENU du dossier Planora-Google au dépôt, en conservant
+   les sous-dossiers public, netlify et apps-script ainsi que netlify.toml.
+   Ne publiez pas votre clé ni vos données de chantier dans le dépôt.
+   Dans Netlify, ajoutez un projet depuis votre dépôt GitHub.
+   Netlify lit netlify.toml pour les réglages de publication.
+
+4. LIAISON NETLIFY
+   Dans les paramètres du projet Netlify, ajoutez les variables suivantes
+   dans les variables d’environnement du projet
+     PLANORA_SCRIPT_URL = adresse /exec copiée à l’étape 2
+     PLANORA_INTEGRATION_KEY = clé affichée à l’étape 1
+   Relancez la publication du projet après leur ajout.
+   Gardez ces valeurs hors des fichiers publiés et des messages partagés.
+
+5. ESSAI PC ET GSM
+   Ouvrez l’adresse Netlify sur le PC. Attendez l’indication Synchronisé.
+   Le premier appareil initialise le tableau avec les exemples.
+   Ouvrez la même adresse sur le GSM, puis attendez la synchronisation.
+   Modifiez une tâche sur PC et vérifiez sa mise à jour sur le GSM.
+   Le contrôle se fait environ toutes les 10 secondes lorsque la page est active.
+   Sur le GSM, utilisez Ajouter à l’écran d’accueil si le navigateur le propose.
+
+MODIFICATIONS SIMULTANÉES
+   Une version est associée au portefeuille. Si deux appareils modifient une
+   ancienne version, Planora signale un conflit. Exportez votre copie avant
+   de charger la version partagée. Les modifications ne sont pas fusionnées
+   automatiquement. Réappliquez ensuite les changements utiles.
+
+SAUVEGARDE ET CALENDRIER
+   Dans Planora > Données, exportez régulièrement le portefeuille en JSON.
+   Le tableau contient une copie structurée en fragments, utilisée par Planora.
+   Ne modifiez pas directement l’onglet Planora_Donnees.
+   Vérifiez les fermetures construction et jours de remplacement auprès de
+   votre organisation. Les dates de congés construction intégrées concernent
+   le calendrier 2027 disponible dans la version d’origine. Ajoutez les
+   fermetures propres au chantier dans Calendrier pour les autres périodes.
+
+EN CAS DE PROBLÈME
+   Si Planora indique serveur indisponible, vérifiez le déploiement Apps Script,
+   les deux valeurs Netlify et la dernière publication. N’effacez pas la copie
+   locale avant d’avoir exporté vos modifications depuis Données.
+
+Documentation
+https://developers.google.com/apps-script/guides/web
+https://docs.netlify.com/build/functions/overview/
