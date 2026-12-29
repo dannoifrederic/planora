@@ -8,7 +8,12 @@ exports.handler = async function (event) {
   if (!['GET', 'POST'].includes(event.httpMethod)) return respond(405, {error: 'Méthode inconnue'});
   const url = process.env.PLANORA_SCRIPT_URL;
   const key = process.env.PLANORA_INTEGRATION_KEY;
-  if (!url || !key) return respond(503, {error: 'Connexion Google à configurer'});
+  if (!url || !key) {
+    const missing = [];
+    if (!url) missing.push('PLANORA_SCRIPT_URL');
+    if (!key) missing.push('PLANORA_INTEGRATION_KEY');
+    return respond(503, {error: 'Connexion Google à configurer', variables_manquantes: missing});
+  }
   try {
     let data = null;
     if (event.httpMethod === 'POST') {
